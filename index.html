@@ -589,6 +589,7 @@ footer li a, footer .contact-line { display: inline-block; padding: 6px 0; min-h
       <form class="form-card" id="form-inscription" name="inscription" method="POST" novalidate>
         <input type="hidden" name="_subject" value="Sciences de l'odorat : inscription">
         <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_cc" value="sciencesdelodorat@gmail.com">
         <input type="hidden" name="_template" value="table">
         <p hidden><label>Ne pas remplir : <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
         <div class="row2">
@@ -624,6 +625,7 @@ footer li a, footer .contact-line { display: inline-block; padding: 6px 0; min-h
         <form class="form-card" id="form-later" name="prochaine-session" method="POST" novalidate>
           <input type="hidden" name="_subject" value="Sciences de l'odorat : prochaine-session">
         <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_cc" value="sciencesdelodorat@gmail.com">
         <input type="hidden" name="_template" value="table">
           <p hidden><label>Ne pas remplir : <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
           <div class="field">
@@ -762,9 +764,9 @@ footer li a, footer .contact-line { display: inline-block; padding: 6px 0; min-h
         }
       }
       var btn = form.querySelector('button[type="submit"]');
-      // Les réponses arrivent par e-mail via FormSubmit (1re soumission : confirmer l'activation reçue par e-mail).
+      // Les réponses arrivent par e-mail via FormSubmit (adresse formations@sciencesdelodorat.fr, copie à sciencesdelodorat@gmail.com).
       btn.disabled = true;
-      fetch('https://formsubmit.co/ajax/sciencesdelodorat@gmail.com', {
+      fetch('https://formsubmit.co/ajax/formations@sciencesdelodorat.fr', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(Object.fromEntries(new FormData(form)))
