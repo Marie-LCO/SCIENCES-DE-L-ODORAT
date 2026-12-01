@@ -246,6 +246,8 @@ a { color: inherit; }
 }
 .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 560px) { .person { grid-template-columns: 108px 1fr; gap: 16px; } .avatar { width: 108px; height: 108px; font-size: 2.2rem; } }
+.person.pending .avatar { border: 2px dashed var(--accent); background: transparent; }
+.person.pending h3 { color: var(--muted); }
 .person h3 { font-size: 1.45rem; margin-bottom: 4px; }
 .person .role { color: var(--muted); font-size: .98rem; }
 .person .role strong { color: var(--fg); font-weight: 600; }
@@ -456,6 +458,13 @@ footer li a, footer .contact-line { display: inline-block; padding: 6px 0; min-h
           <div>
             <h3>Pr Anna Crambert</h3>
             <p class="role"><strong>Professeur agrégé du Val-de-Grâce, chirurgien ORL et cervico-facial à l'hôpital Percy.</strong> Engagée auprès des patients ayant des troubles de l'odorat.</p>
+          </div>
+        </article>
+        <article class="person pending">
+          <div class="avatar"><span aria-hidden="true">?</span></div>
+          <div>
+            <h3>Psychologue</h3>
+            <p class="role"><strong>Intervenante en cours de recrutement.</strong> Elle animera les enseignements sur les émotions, l'anxiété et l'adaptation aux troubles chroniques.</p>
           </div>
         </article>
       </div>
