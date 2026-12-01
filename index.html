@@ -31,7 +31,7 @@
 <meta name="twitter:image" content="https://sciencesdelodorat.fr/og-image.jpg">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500;600&display=swap"></noscript>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sciencesdelodorat.fr/#org","name":"Sciences de l'odorat","url":"https://sciencesdelodorat.fr/","logo":"https://sciencesdelodorat.fr/og-image.jpg","email":"formations@sciencesdelodorat.fr","telephone":"+33675155583","address":{"@type":"PostalAddress","addressLocality":"Neuilly-sur-Seine","addressCountry":"FR"},"sameAs":["https://www.linkedin.com/in/marie-birin-co/","https://www.linkedin.com/in/v%C3%A9ronique-march%C3%A9/"]},{"@type":"WebSite","@id":"https://sciencesdelodorat.fr/#site","url":"https://sciencesdelodorat.fr/","name":"Sciences de l'odorat","inLanguage":"fr","publisher":{"@id":"https://sciencesdelodorat.fr/#org"}},{"@type":"Course","name":"Sciences de l'odorat : formation pour professionnels","description":"Neurosciences de l'olfaction, troubles de l'odorat et applications en santé, recherche et parfumerie.","inLanguage":"fr","provider":{"@id":"https://sciencesdelodorat.fr/#org"},"educationalLevel":"Formation professionnelle","courseMode":"onsite","offers":{"@type":"Offer","price":"2190","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://sciencesdelodorat.fr/#inscription"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"onsite","courseWorkload":"PT80H","location":{"@type":"Place","name":"Neuilly-sur-Seine","address":{"@type":"PostalAddress","addressLocality":"Neuilly-sur-Seine","addressCountry":"FR"}},"instructor":[{"@type":"Person","name":"Marie Birin"},{"@type":"Person","name":"Véronique Marché"},{"@type":"Person","name":"Hirac Gurden"},{"@type":"Person","name":"Anna Crambert"}]}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sciencesdelodorat.fr/#org","name":"Sciences de l'odorat","url":"https://sciencesdelodorat.fr/","logo":"https://sciencesdelodorat.fr/og-image.jpg","email":"formations@sciencesdelodorat.fr","telephone":"+33675155583","address":{"@type":"PostalAddress","addressLocality":"Neuilly-sur-Seine","addressCountry":"FR"},"sameAs":["https://www.linkedin.com/in/marie-birin-co/","https://www.linkedin.com/in/v%C3%A9ronique-march%C3%A9/"]},{"@type":"WebSite","@id":"https://sciencesdelodorat.fr/#site","url":"https://sciencesdelodorat.fr/","name":"Sciences de l'odorat","inLanguage":"fr","publisher":{"@id":"https://sciencesdelodorat.fr/#org"}},{"@type":"Course","name":"Sciences de l'odorat : formation pour professionnels","description":"Neurosciences de l'olfaction, troubles de l'odorat et applications en santé, recherche et parfumerie.","inLanguage":"fr","provider":{"@id":"https://sciencesdelodorat.fr/#org"},"educationalLevel":"Formation professionnelle","courseMode":"onsite","offers":{"@type":"Offer","price":"2190","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://sciencesdelodorat.fr/#inscription"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"onsite","startDate":"2027-02-11","endDate":"2027-06-18","courseWorkload":"PT80H","location":{"@type":"Place","name":"Neuilly-sur-Seine","address":{"@type":"PostalAddress","addressLocality":"Neuilly-sur-Seine","addressCountry":"FR"}},"instructor":[{"@type":"Person","name":"Marie Birin"},{"@type":"Person","name":"Véronique Marché"},{"@type":"Person","name":"Hirac Gurden"},{"@type":"Person","name":"Anna Crambert"}]}}]}</script>
 <style>
 :root { color-scheme: light; }
 
@@ -206,6 +206,14 @@ a { color: inherit; }
 .acc .chev { width: 22px; height: 22px; color: var(--accent); transition: transform .2s; }
 .acc details[open] .chev { transform: rotate(180deg); }
 .acc .mbody { padding: 0 22px 22px 52px; color: var(--muted); }
+.acc .mbody p { margin: 14px 0 4px; }
+.acc .mbody p:first-child { margin-top: 0; }
+.acc .mbody p strong { color: var(--fg); font-weight: 600; }
+.acc .mbody ul { margin: 4px 0 0; padding-left: 18px; }
+.acc .mbody li { margin: 4px 0; }
+.acc .mh { color: var(--accent); font-weight: 500; white-space: nowrap; }
+.prog-note { max-width: 760px; margin: 24px 0 0; color: var(--muted); }
+.prog-note strong { color: var(--fg); }
 @media (max-width: 420px) { .acc .mbody { padding-left: 22px; } }
 
 /* 5. Pour qui */
@@ -362,7 +370,7 @@ footer li a, footer .contact-line { display: inline-block; padding: 6px 0; min-h
         <a class="btn" href="#inscription">Je m'inscris</a>
         <a class="btn btn-ghost" href="#programme">Voir le programme</a>
       </div>
-      <p class="hero-note">Présentiel · Neuilly-sur-Seine · 15 places · De février à juin</p>
+      <p class="hero-note">Présentiel · Neuilly-sur-Seine · 15 places · De février à juin 2027</p>
     </div>
   </div></section>
 
@@ -439,27 +447,36 @@ footer li a, footer .contact-line { display: inline-block; padding: 6px 0; min-h
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Le programme</p>
-        <h2 id="t-prog">Quatre axes, de la science à la pratique</h2>
-        <p class="lead">Des bases neurobiologiques aux applications en santé, en recherche et dans les métiers de l'olfactif et du goût.</p>
+        <h2 id="t-prog">Cinq unités d'enseignement, de la science à la pratique</h2>
+        <p class="lead">80 heures en présentiel, des bases neurobiologiques aux applications en santé, en recherche et en parfumerie. Chaque unité mêle apports scientifiques, expérimentations olfactives et mises en pratique.</p>
       </div>
       <div class="acc">
         <details open>
-          <summary><span class="mdot" aria-hidden="true"></span><span class="mtitle">Les mécanismes de l'odorat</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-          <div class="mbody"><p>Comment une molécule odorante devient une perception : du nez au cerveau, avec les bases neurobiologiques, psychologiques et sensorielles de l'olfaction. Odeurs, émotions et mémoires.</p></div>
+          <summary><span class="mdot" aria-hidden="true"></span><span class="mtitle">Bases scientifiques de l'olfaction<span class="mh"> · 20 h</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="mbody"><p><strong>Anatomie et physiologie de l'olfaction</strong></p><ul><li>Organisation du système olfactif</li><li>Récepteurs et transduction olfactive</li><li>Voies neuronales et spécificités de l'olfaction humaine</li></ul><p><strong>Neurosciences de l'émotion et de la mémoire</strong></p><ul><li>Système limbique et mémoire émotionnelle</li><li>Plasticité cérébrale</li><li>Interactions entre cognition, émotion et perception</li></ul><p><strong>Effets psychologiques des odeurs</strong></p><ul><li>Dopamine : attention, humeur, motivation</li></ul><p><strong>Les pathologies de l'olfaction</strong></p><ul><li>Troubles congénitaux et acquis</li><li>Atelier : lecture de dossiers médicaux</li></ul></div>
         </details>
         <details>
-          <summary><span class="mdot" aria-hidden="true"></span><span class="mtitle">Les troubles de l'odorat</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-          <div class="mbody"><p>Comprendre et évaluer les troubles olfactifs, c'est-à-dire la perte, la baisse ou la déformation de l'odorat. Leur impact sur la qualité de vie et l'accompagnement des patients.</p></div>
+          <summary><span class="mdot" aria-hidden="true"></span><span class="mtitle">Matières odorantes<span class="mh"> · 15 h</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="mbody"><p>L'histoire des matières premières, naturelles et de synthèse, les accords parfumés et les méthodes d'obtention.</p><ul><li>Histoire et origine du parfum</li><li>Initiation au monde des odeurs</li><li>Origine des matières odorantes et méthodes d'obtention</li><li>Les grandes familles de matières odorantes</li><li>Atelier d'olfaction : le langage des odeurs, savoir sentir et décrire, mise en pratique</li></ul></div>
         </details>
         <details>
-          <summary><span class="mdot" aria-hidden="true"></span><span class="mtitle">L'analyse sensorielle et les outils d'exploration</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-          <div class="mbody"><p>Les méthodes pour évaluer et mesurer l'odorat, et la méthodologie scientifique qui permet de les utiliser avec rigueur.</p></div>
+          <summary><span class="mdot" aria-hidden="true"></span><span class="mtitle">Chimie des odeurs et molécules odorantes<span class="mh"> · 8 h</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="mbody"><p><strong>Chimie des molécules odorantes</strong></p><ul><li>Structure chimique et grandes familles : terpènes, aldéhydes, cétones, esters, alcools, composés soufrés</li><li>Relation entre structure chimique et perception olfactive</li><li>Chiralité, volatilité et diffusion</li></ul><p><strong>Chimie analytique et analyse des odeurs</strong></p><ul><li>Chromatographie en phase gazeuse (GC) et GC-MS</li><li>Extraction des molécules odorantes et identification des signatures olfactives</li><li>Contrôle qualité des arômes et des parfums</li></ul></div>
         </details>
         <details>
-          <summary><span class="mdot" aria-hidden="true"></span><span class="mtitle">Les applications de l'olfaction</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-          <div class="mbody"><p>Des applications cliniques et thérapeutiques, industrielles et technologiques : recherche, parfumerie, agroalimentaire, biotechnologies et innovation sensorielle.</p></div>
+          <summary><span class="mdot" aria-hidden="true"></span><span class="mtitle">Psychologie, émotions et adaptation aux troubles chroniques<span class="mh"> · 20 h</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="mbody"><p><strong>Psychologie de l'olfaction et des émotions</strong></p><ul><li>Lien entre odeurs, mémoire et émotions</li><li>Impact des odeurs sur le comportement, l'humeur et les interactions sociales</li></ul><p><strong>Troubles anxieux et angoisse</strong></p><ul><li>Mécanismes de l'anxiété et du stress</li><li>Anxiété liée aux troubles sensoriels et à la perte d'odorat</li><li>Approches psychologiques de la gestion du stress</li></ul><p><strong>Dépression et troubles de l'humeur</strong></p><ul><li>Lien entre troubles olfactifs et dépression</li><li>Altération du plaisir sensoriel, isolement social et qualité de vie</li><li>Repérage des signes de vulnérabilité psychologique</li></ul><p><strong>Adaptation aux symptômes chroniques</strong></p><ul><li>Douleur chronique, fatigue et troubles du sommeil</li><li>Résilience et qualité de vie</li></ul></div>
+        </details>
+        <details>
+          <summary><span class="mdot" aria-hidden="true"></span><span class="mtitle">Applications encadrées de l'olfaction<span class="mh"> · 8 h</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="mbody"><p><strong>Méthodologie scientifique</strong></p><ul><li>Construire une problématique et formuler des hypothèses</li><li>Lecture critique d'articles, recherche bibliographique et veille scientifique</li><li>Cadre réglementaire de l'olfaction</li></ul><p><strong>Méthodes expérimentales en neurosciences de l'olfaction</strong></p><ul><li>Conception d'un protocole : variables, biais, reproductibilité</li><li>Mesures psychophysiques et tests olfactifs standardisés</li><li>Approches comportementales et cognitives</li><li>Introduction aux biomarqueurs olfactifs</li></ul></div>
+        </details>
+        <details>
+          <summary><span class="mdot" aria-hidden="true"></span><span class="mtitle">Témoignages et interventions de professionnels<span class="mh"> · 7 h</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="mbody"><p><strong>Témoignages de personnes anosmiques · 2 h</strong></p><ul><li>Comprendre la perte de l'odorat dans la vie quotidienne</li></ul><p><strong>Interventions de professionnels · 5 h</strong></p><ul><li>Producteurs de matières premières naturelles, parfumeurs et laboratoires partageant leur expérience de terrain</li></ul></div>
         </details>
       </div>
+      <p class="prog-note"><strong>Évaluation :</strong> un mémoire à réaliser, une soutenance orale de 15 minutes et un examen écrit. <strong>Ateliers pratiques :</strong> respect, confidentialité, absence de jugement et écoute bienveillante.</p>
       <div class="cta-row"><a class="btn" href="#inscription">Je m'inscris</a></div>
     </div>
   </section>
@@ -577,7 +594,8 @@ footer li a, footer .contact-line { display: inline-block; padding: 6px 0; min-h
       <div class="infos-wrap">
         <dl class="infos">
           <div><dt>Dates</dt><dd><ul class="dates"><li>11 et 12 février</li><li>11 et 12 mars</li><li>8 et 9 avril</li><li>13 et 14 mai</li><li>16 et 17 juin</li><li>18 juin <span class="tag">Examen</span></li></ul></dd></div>
-          <div><dt>Durée</dt><dd>5 sessions de 2 jours, de février à juin <span class="sub">80 heures de formation, hors examen final, et environ 60 heures de travail personnel</span></dd></div>
+          <div><dt>Durée</dt><dd>5 sessions de 2 jours, de février à juin 2027 <span class="sub">80 heures de formation, hors examen final, et environ 60 heures de travail personnel</span></dd></div>
+          <div><dt>Candidatures</dt><dd>De novembre 2026 à janvier 2027</dd></div>
           <div><dt>Format</dt><dd>Présentiel</dd></div>
           <div><dt>Lieu</dt><dd>Neuilly-sur-Seine</dd></div>
           <div><dt>Prix</dt><dd>2 190 € TTC <span class="sub">Paiement possible en 3 fois sans frais</span></dd></div>
