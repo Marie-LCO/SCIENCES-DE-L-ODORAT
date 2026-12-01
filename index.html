@@ -271,6 +271,8 @@ input[type="text"]:focus, input[type="email"]:focus { outline: 3px solid var(--a
 .consent input { width: 26px; height: 26px; accent-color: var(--btn); margin: 2px 0 0; }
 .form-card .btn { width: 100%; }
 .msg { padding: 16px 18px; border-radius: 14px; background: var(--sage-soft); color: var(--fg); }
+input[aria-invalid="true"] { border-color: #B3261E; }
+.err:not(:empty) { font-weight: 600; }
 .err { color: #B3261E; font-size: .9rem; min-height: 1.2em; }
 :root[data-theme="dark"] .err { color: #F2A29B; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .err { color: #F2A29B; } }
@@ -802,9 +804,16 @@ footer li a, footer .contact-line { display: inline-block; padding: 6px 0; min-h
     var form = document.getElementById(formId);
     var err = document.getElementById(errId);
     var ok = document.getElementById(okId);
+    function showErr(f) {
+      f.setAttribute('aria-invalid', 'true');
+      f.focus({ preventScroll: true });
+      err.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       err.textContent = '';
+      var bad = form.querySelectorAll('[aria-invalid]');
+      for (var j = 0; j < bad.length; j++) bad[j].removeAttribute('aria-invalid');
       for (var i = 0; i < fieldIds.length; i++) {
         var f = document.getElementById(fieldIds[i]);
         var empty = f.type === 'checkbox' ? !f.checked : !f.value.trim();
@@ -812,12 +821,12 @@ footer li a, footer .contact-line { display: inline-block; padding: 6px 0; min-h
           err.textContent = f.type === 'checkbox'
             ? 'Merci de cocher la case de consentement pour continuer.'
             : 'Merci de renseigner ce champ : ' + document.querySelector('label[for="' + f.id + '"]').textContent.trim() + '.';
-          f.focus();
+          showErr(f);
           return;
         }
         if (f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value.trim())) {
           err.textContent = 'Cette adresse e-mail semble incomplète. Exemple : prenom@exemple.fr';
-          f.focus();
+          showErr(f);
           return;
         }
       }
@@ -839,6 +848,7 @@ footer li a, footer .contact-line { display: inline-block; padding: 6px 0; min-h
       }).then(function () {
         btn.hidden = true;
         ok.hidden = false;
+        ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }).catch(function (e) {
         if (window.console) console.error('Formulaire :', e);
         btn.disabled = false;
