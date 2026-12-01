@@ -175,6 +175,12 @@ a { color: inherit; }
 .hero-note { font-size: .95rem; color: var(--muted); }
 
 /* 2. La formation */
+.intro-grid { display: grid; gap: 32px; align-items: center; margin-bottom: 40px; }
+.intro-grid .section-head { margin-bottom: 0; }
+.duo { margin: 0; justify-self: center; max-width: 420px; }
+.duo img { display: block; width: 100%; height: auto; border-radius: 20px; }
+.duo figcaption { margin-top: 12px; color: var(--muted); font-size: .95rem; line-height: 1.5; text-align: center; }
+@media (min-width: 860px) { .intro-grid { grid-template-columns: 1.25fr .75fr; gap: 56px; } }
 .trio { display: grid; gap: 16px; }
 .objectifs { margin-top: 40px; max-width: 720px; }
 .objectifs h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; margin: 0 0 20px; text-wrap: balance; }
@@ -377,10 +383,16 @@ footer li a, footer .contact-line { display: inline-block; padding: 6px 0; min-h
   <!-- 2. LA FORMATION -->
   <section class="band soft" aria-labelledby="t-form-pres">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">La formation</p>
-        <h2 id="t-form-pres">Au croisement des neurosciences, de la santé et des sciences sensorielles</h2>
-        <p class="lead">Une formation innovante et pluridisciplinaire, à visée professionnalisante. Elle forme aux mécanismes neurobiologiques, psychologiques et sensoriels de l'olfaction, aux troubles de l'odorat et à l'analyse sensorielle. Elle développe une expertise sur les liens entre odeurs, cerveau, émotions, mémoires et qualité de vie.</p>
+      <div class="intro-grid">
+        <div class="section-head">
+          <p class="eyebrow">La formation</p>
+          <h2 id="t-form-pres">Au croisement des neurosciences, de la santé et des sciences sensorielles</h2>
+          <p class="lead">Une formation innovante et pluridisciplinaire, à visée professionnalisante. Elle forme aux mécanismes neurobiologiques, psychologiques et sensoriels de l'olfaction, aux troubles de l'odorat et à l'analyse sensorielle. Elle développe une expertise sur les liens entre odeurs, cerveau, émotions, mémoires et qualité de vie.</p>
+        </div>
+        <figure class="duo">
+          <img src="images/photo-veronique-marie.webp" alt="Le Dr Véronique Marché et Marie Birin, devant un mur de nez en plâtre et en or" width="900" height="1205" loading="lazy" decoding="async">
+          <figcaption>Dr Véronique Marché, olfactothérapeute, et Marie Birin, aromachologue spécialiste des odeurs</figcaption>
+        </figure>
       </div>
       <div class="trio">
         <article class="card">
