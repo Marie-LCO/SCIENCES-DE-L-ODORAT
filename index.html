@@ -238,13 +238,14 @@ a { color: inherit; }
 
 /* 6. Intervenants */
 .people { display: grid; gap: 28px; }
-.person { display: grid; grid-template-columns: 96px 1fr; gap: 20px; align-items: start; }
+.person { display: grid; grid-template-columns: 132px 1fr; gap: 20px; align-items: start; }
 .avatar {
-  width: 96px; height: 96px; border-radius: 50%; background: var(--surface); color: var(--accent);
-  display: grid; place-items: center; font-family: var(--font-display); font-size: 2rem; font-weight: 600;
+  width: 132px; height: 132px; border-radius: 50%; background: var(--surface); color: var(--accent);
+  display: grid; place-items: center; font-family: var(--font-display); font-size: 2.6rem; font-weight: 600;
   position: relative; overflow: hidden; border: 1px solid var(--line);
 }
 .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 560px) { .person { grid-template-columns: 108px 1fr; gap: 16px; } .avatar { width: 108px; height: 108px; font-size: 2.2rem; } }
 .person h3 { font-size: 1.45rem; margin-bottom: 4px; }
 .person .role { color: var(--muted); font-size: .98rem; }
 .person .role strong { color: var(--fg); font-weight: 600; }
@@ -417,8 +418,55 @@ footer li a, footer .contact-line { display: inline-block; padding: 6px 0; min-h
           <p>Recherche, santé, parfumerie, agroalimentaire, biotechnologies et innovation sensorielle autour des interactions entre odeurs et cerveau.</p>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- 6. INTERVENANTS -->
+  <section class="plain" id="intervenants" aria-labelledby="t-team">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Les intervenantes et intervenants</p>
+        <h2 id="t-team">Science, médecine et expertise du parfum</h2>
+        <p class="lead">Chercheurs, médecins et experte en parfum : des regards complémentaires sur un même sens.</p>
+      </div>
+      <div class="people">
+        <article class="person">
+          <div class="avatar"><span aria-hidden="true">MB</span><img src="images/photo-marie-birin.webp" alt="Marie Birin" width="240" height="240" loading="lazy" decoding="async"></div>
+          <div>
+            <h3>Marie Birin</h3>
+            <p class="role"><strong>Responsable de la formation.</strong> Enseigne l'olfaction à la faculté de pharmacie. Fondatrice du Cabinet Olfactif, co-fondatrice et vice-présidente d'ATOF (Association des Thérapeutes Olfactifs Français).</p>
+          </div>
+        </article>
+        <article class="person">
+          <div class="avatar"><span aria-hidden="true">VM</span><img src="images/photo-veronique-marche.webp" alt="Dr Véronique Marché" width="240" height="240" loading="lazy" decoding="async"></div>
+          <div>
+            <h3>Dr Véronique Marché</h3>
+            <p class="role"><strong>Responsable de la formation.</strong> Médecin à l'hôpital d'instruction des armées Percy (Clamart), spécialiste des troubles de l'odorat. Fondatrice de Re-nez-sens, Présidente d'ATOF, membre actif de Nez-en-Herbe et d'anosmie.org.</p>
+          </div>
+        </article>
+        <article class="person">
+          <div class="avatar"><span aria-hidden="true">HG</span></div>
+          <div>
+            <h3>Hirac Gurden</h3>
+            <p class="role"><strong>Directeur de recherche en neurosciences au CNRS.</strong> Il éclaire la formation par son expertise du fonctionnement du cerveau olfactif.</p>
+          </div>
+        </article>
+        <article class="person">
+          <div class="avatar"><span aria-hidden="true">AC</span></div>
+          <div>
+            <h3>Pr Anna Crambert</h3>
+            <p class="role"><strong>Professeur agrégé du Val-de-Grâce, chirurgien ORL et cervico-facial à l'hôpital Percy.</strong> Engagée auprès des patients ayant des troubles de l'odorat.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 bis. OBJECTIFS -->
+  <section class="band soft" aria-labelledby="t-obj">
+    <div class="wrap">
       <div class="objectifs">
-        <h3>À l'issue de la formation, vous saurez</h3>
+        <h3 id="t-obj">À l'issue de la formation, vous saurez</h3>
         <ul class="checks">
           <li><span>Expliquer les mécanismes neurobiologiques, psychologiques et sensoriels de l'olfaction.</span></li>
           <li><span>Comprendre et évaluer les troubles de l'odorat, et accompagner les patients.</span></li>
@@ -571,47 +619,6 @@ footer li a, footer .contact-line { display: inline-block; padding: 6px 0; min-h
         </div>
       </div>
       <div class="cta-row"><a class="btn" href="#inscription">Je m'inscris</a></div>
-    </div>
-  </section>
-
-  <!-- 6. INTERVENANTS -->
-  <section class="band soft" aria-labelledby="t-team">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Les intervenantes et intervenants</p>
-        <h2 id="t-team">Science, médecine et expertise du parfum</h2>
-        <p class="lead">Chercheurs, médecins et experte en parfum : des regards complémentaires sur un même sens.</p>
-      </div>
-      <div class="people">
-        <article class="person">
-          <div class="avatar"><span aria-hidden="true">MB</span><img src="images/photo-marie-birin.webp" alt="Marie Birin" width="96" height="96" loading="lazy" decoding="async"></div>
-          <div>
-            <h3>Marie Birin</h3>
-            <p class="role"><strong>Responsable de la formation.</strong> Enseigne l'olfaction à la faculté de pharmacie. Fondatrice du Cabinet Olfactif, co-fondatrice et vice-présidente d'ATOF (Association des Thérapeutes Olfactifs Français).</p>
-          </div>
-        </article>
-        <article class="person">
-          <div class="avatar"><span aria-hidden="true">VM</span><img src="images/photo-veronique-marche.webp" alt="Dr Véronique Marché" width="96" height="96" loading="lazy" decoding="async"></div>
-          <div>
-            <h3>Dr Véronique Marché</h3>
-            <p class="role"><strong>Responsable de la formation.</strong> Médecin à l'hôpital d'instruction des armées Percy (Clamart), spécialiste des troubles de l'odorat. Fondatrice de Re-nez-sens, Présidente d'ATOF, membre actif de Nez-en-Herbe et d'anosmie.org.</p>
-          </div>
-        </article>
-        <article class="person">
-          <div class="avatar"><span aria-hidden="true">HG</span></div>
-          <div>
-            <h3>Hirac Gurden</h3>
-            <p class="role"><strong>Directeur de recherche en neurosciences au CNRS.</strong> Il éclaire la formation par son expertise du fonctionnement du cerveau olfactif.</p>
-          </div>
-        </article>
-        <article class="person">
-          <div class="avatar"><span aria-hidden="true">AC</span></div>
-          <div>
-            <h3>Pr Anna Crambert</h3>
-            <p class="role"><strong>Professeur agrégé du Val-de-Grâce, chirurgien ORL et cervico-facial à l'hôpital Percy.</strong> Engagée auprès des patients ayant des troubles de l'odorat.</p>
-          </div>
-        </article>
-      </div>
     </div>
   </section>
 
