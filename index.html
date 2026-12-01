@@ -13,6 +13,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://formsubmit.co">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="images/logo.webp" type="image/webp" fetchpriority="high" media="(min-width:0px)">
 <meta property="og:type" content="website">
@@ -804,6 +805,7 @@ footer li a, footer .contact-line { display: inline-block; padding: 6px 0; min-h
     var form = document.getElementById(formId);
     var err = document.getElementById(errId);
     var ok = document.getElementById(okId);
+    var okText = ok.textContent;
     function showErr(f) {
       f.setAttribute('aria-invalid', 'true');
       f.focus({ preventScroll: true });
@@ -832,7 +834,13 @@ footer li a, footer .contact-line { display: inline-block; padding: 6px 0; min-h
       }
       var btn = form.querySelector('button[type="submit"]');
       // Les réponses arrivent par e-mail via FormSubmit (adresse formations@sciencesdelodorat.fr, copie à sciencesdelodorat@gmail.com).
+      var label = btn.textContent;
       btn.disabled = true;
+      btn.textContent = 'Envoi en cours…';
+      err.textContent = '';
+      ok.hidden = false;
+      ok.textContent = "Envoi en cours, merci de patienter quelques secondes. Ne fermez pas la page.";
+      ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
       fetch('https://formsubmit.co/ajax/formations@sciencesdelodorat.fr', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -848,10 +856,13 @@ footer li a, footer .contact-line { display: inline-block; padding: 6px 0; min-h
       }).then(function () {
         btn.hidden = true;
         ok.hidden = false;
+        ok.textContent = okText;
         ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }).catch(function (e) {
         if (window.console) console.error('Formulaire :', e);
         btn.disabled = false;
+        btn.textContent = label;
+        ok.hidden = true;
         err.textContent = (e && e.detail ? e.detail + ' ' : '') + "L'envoi n'a pas abouti. Merci de réessayer dans un instant ou d'écrire à formations@sciencesdelodorat.fr.";
       });
     });

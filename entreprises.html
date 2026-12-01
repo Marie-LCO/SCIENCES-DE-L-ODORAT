@@ -12,6 +12,7 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://formsubmit.co">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <meta property="og:type" content="website">
@@ -646,6 +647,7 @@ footer li a, footer .contact-line { display: inline-block; padding: 6px 0; min-h
     var form = document.getElementById(formId);
     var err = document.getElementById(errId);
     var ok = document.getElementById(okId);
+    var okText = ok.textContent;
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       err.textContent = '';
@@ -656,18 +658,26 @@ footer li a, footer .contact-line { display: inline-block; padding: 6px 0; min-h
           err.textContent = f.type === 'checkbox'
             ? 'Merci de cocher la case de consentement pour continuer.'
             : 'Merci de renseigner ce champ : ' + document.querySelector('label[for="' + f.id + '"]').textContent.trim() + '.';
-          f.focus();
+          f.focus({ preventScroll: true });
+          err.scrollIntoView({ behavior: 'smooth', block: 'center' });
           return;
         }
         if (f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value.trim())) {
           err.textContent = 'Cette adresse e-mail semble incomplète. Exemple : prenom@exemple.fr';
-          f.focus();
+          f.focus({ preventScroll: true });
+          err.scrollIntoView({ behavior: 'smooth', block: 'center' });
           return;
         }
       }
       var btn = form.querySelector('button[type="submit"]');
       // Les réponses arrivent par e-mail via FormSubmit (adresse formations@sciencesdelodorat.fr, copie à sciencesdelodorat@gmail.com).
+      var label = btn.textContent;
       btn.disabled = true;
+      btn.textContent = 'Envoi en cours…';
+      err.textContent = '';
+      ok.hidden = false;
+      ok.textContent = "Envoi en cours, merci de patienter quelques secondes. Ne fermez pas la page.";
+      ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
       fetch('https://formsubmit.co/ajax/formations@sciencesdelodorat.fr', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -683,9 +693,12 @@ footer li a, footer .contact-line { display: inline-block; padding: 6px 0; min-h
       }).then(function () {
         btn.hidden = true;
         ok.hidden = false;
+        ok.textContent = okText;
       }).catch(function (e) {
         if (window.console) console.error('Formulaire :', e);
         btn.disabled = false;
+        btn.textContent = label;
+        ok.hidden = true;
         err.textContent = (e && e.detail ? e.detail + ' ' : '') + "L'envoi n'a pas abouti. Merci de réessayer dans un instant ou d'écrire à formations@sciencesdelodorat.fr.";
       });
     });
