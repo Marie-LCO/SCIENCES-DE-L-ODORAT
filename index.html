@@ -194,6 +194,8 @@ a { color: inherit; }
 .card .gloss { font-size: .93rem; }
 
 /* 3. Pourquoi l'odorat */
+.why-photo { margin: 0; justify-self: center; max-width: 440px; }
+.why-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; }
 .facts { display: grid; gap: 28px; }
 .fact { display: grid; gap: 8px; padding-top: 22px; border-top: 1.5px solid var(--c1); }
 .fact .num { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.8rem, 11vw, 4rem); line-height: 1; color: var(--band-num); }
@@ -503,10 +505,13 @@ footer li a, footer .contact-line { display: inline-block; padding: 6px 0; min-h
   <!-- 3. POURQUOI L'ODORAT -->
   <section class="band deep" aria-labelledby="t-why">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Pourquoi l'odorat ?</p>
-        <h2 id="t-why">Un sens discret au cœur de nos émotions et de notre mémoire autobiographique</h2>
-        <p class="lead">La mémoire autobiographique est celle de nos souvenirs personnels. Voici trois repères pour comprendre le rôle de l'odorat.</p>
+      <div class="intro-grid why-grid">
+        <div class="section-head">
+          <p class="eyebrow">Pourquoi l'odorat ?</p>
+          <h2 id="t-why">Un sens discret au cœur de nos émotions et de notre mémoire autobiographique</h2>
+          <p class="lead">La mémoire autobiographique est celle de nos souvenirs personnels. Voici trois repères pour comprendre le rôle de l'odorat.</p>
+        </div>
+        <figure class="why-photo"><img src="images/rose-senteur.webp" alt="Un homme âgé, les yeux fermés, respire une rose jaune dans un jardin" width="900" height="675" loading="lazy" decoding="async"></figure>
       </div>
       <div class="facts">
         <div class="fact">
